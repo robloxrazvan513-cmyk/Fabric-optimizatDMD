@@ -1,0 +1,1 @@
+Încarcă aici fișierele modurilor .jar pentru Fabric 1.21.11.\nDupă commit, GitHub Actions construiește automat arhiva ZIP.\nNu pune arhive ZIP în acest folder; doar fișiere .jar.\n
