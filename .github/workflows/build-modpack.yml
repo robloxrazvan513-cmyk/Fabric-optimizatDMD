@@ -1,0 +1,46 @@
+name: Build modpack ZIP
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mods/**'
+      - '.github/workflows/build-modpack.yml'
+      - 'README.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check and package mods
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          shopt -s nullglob
+          jars=(mods/*.jar)
+          if [ ${#jars[@]} -eq 0 ]; then
+            echo "Nu există încă fișiere .jar în mods/."
+            exit 1
+          fi
+          zip -j -9 dist/Fabric-optimizatDMD.zip "${jars[@]}"
+          cp README.md dist/README_INSTALARE.md
+          echo "Moduri incluse:"
+          printf '%s\n' "${jars[@]}"
+
+      - name: Upload modpack artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fabric-optimizatDMD
+          path: |
+            dist/Fabric-optimizatDMD.zip
+            dist/README_INSTALARE.md
+          if-no-files-found: error
+          retention-days: 30
